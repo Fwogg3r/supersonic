@@ -38,6 +38,7 @@ jobs:
     steps:
       - uses: msys2/setup-msys2@v2
         with:
+          msystem: UCRT64
           path-type: inherit
           update: true
           install: >-
@@ -53,7 +54,7 @@ jobs:
       - name: Install Dependencies
         run: >
           pacman -Syu &&
-          pacman --noconfirm -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-mpv
+          pacman --noconfirm -S mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-mpv
       - name: Install Fyne tool
         run: go install fyne.io/fyne/v2/cmd/fyne@latest
       - name: Package
