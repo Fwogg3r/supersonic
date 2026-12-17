@@ -82,7 +82,7 @@ func (s *subsonicMediaProvider) SearchAll(searchQuery string, maxResults int) ([
 	}
 
 	results := mergeResults(result, playlists, genres, radios)
-	helpers.RankSearchResults(results, querySanitized, queryLowerWords)
+	// Fork: keep the server's own order (it ranks across its sources); no client-side re-sort.
 	if len(results) > maxResults {
 		results = results[:maxResults]
 	}
