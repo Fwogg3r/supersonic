@@ -59,6 +59,11 @@ jobs:
         run: go install fyne.io/fyne/v2/cmd/fyne@latest
       - name: Package
         run: make package_windows
+      - name: Upload exe
+        uses: actions/upload-artifact@v7
+        with:
+          name: Supersonic.exe
+          path: Supersonic.exe
       - name: Download mpv dll
         run: >
           wget https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20260610/mpv-dev-x86_64-20260610-git-304426c.7z &&
